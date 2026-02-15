@@ -1,0 +1,117 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Phone, Mail, Hammer, Layers, Image } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function DrywallWizardsWebsite() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+      {/* HERO */}
+      <section className="text-center py-20 px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl md:text-7xl font-bold mb-6"
+        >
+          DRYWALL WIZARDS
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto"
+        >
+          Gipszkartonozás • Dizájn Mennyezet • Médiafalak
+          <br />
+          Az ország egész területén
+        </motion.p>
+
+        <div className="mt-10 flex flex-col md:flex-row gap-4 justify-center">
+          <Button className="text-lg px-8 py-6 rounded-2xl">
+            <Phone className="mr-2" /> 06 30 090 6139
+          </Button>
+
+          <Button
+            variant="outline"
+            className="text-lg px-8 py-6 rounded-2xl border-white"
+          >
+            <Mail className="mr-2" /> Email küldése
+          </Button>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="py-16 px-6 max-w-6xl mx-auto">
+        <h2 className="text-4xl font-bold text-center mb-12">
+          Szolgáltatások
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          <Card className="bg-white/10 backdrop-blur-xl border-0 rounded-2xl">
+            <CardContent className="p-8 text-center">
+              <Hammer className="mx-auto mb-4" size={40} />
+              <h3 className="text-2xl font-semibold mb-2">
+                Gipszkartonozás
+              </h3>
+              <p className="text-gray-300">
+                Válaszfalak, előtétfalak, álmennyezetek gyors és precíz
+                kivitelezéssel.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/10 backdrop-blur-xl border-0 rounded-2xl">
+            <CardContent className="p-8 text-center">
+              <Layers className="mx-auto mb-4" size={40} />
+              <h3 className="text-2xl font-semibold mb-2">
+                Dizájn Mennyezet
+              </h3>
+              <p className="text-gray-300">
+                Modern, rejtett világításos és egyedi mennyezeti megoldások.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/10 backdrop-blur-xl border-0 rounded-2xl">
+            <CardContent className="p-8 text-center">
+              <Image className="mx-auto mb-4" size={40} />
+              <h3 className="text-2xl font-semibold mb-2">
+                Médiafal
+              </h3>
+              <p className="text-gray-300">
+                TV falak, LED világítás, prémium nappali dizájn kivitelezés.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="py-20 px-6 bg-black/40 text-center">
+        <h2 className="text-4xl font-bold mb-8">Kapcsolat</h2>
+
+        <div className="space-y-4 text-xl">
+          <p className="flex items-center justify-center gap-2">
+            <Phone /> 06 30 090 6139
+          </p>
+          <p className="flex items-center justify-center gap-2">
+            <Mail /> f.v.attila1985@gmail.com
+          </p>
+          <p className="text-gray-400">Kiszállás: Országosan</p>
+        </div>
+
+        <Button className="mt-8 px-10 py-6 text-lg rounded-2xl">
+          Ajánlatot kérek
+        </Button>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="text-center py-8 text-gray-500 text-sm">
+        © {new Date().getFullYear()} Drywall Wizards – Minden jog fenntartva
+      </footer>
+    </div>
+  );
+}
